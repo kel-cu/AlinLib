@@ -28,7 +28,9 @@ public class AlinaToast implements Toast {
 
     @Override
     public int width() {
-        return Math.clamp((builder.hasIcon() ? 38 : 16) + Math.max(AlinLib.MINECRAFT.font.width(this.builder.title), AlinLib.MINECRAFT.font.width(this.builder.message)), 165, AlinLib.MINECRAFT.getWindow().getGuiScaledWidth() / 2);
+        int x = AlinLib.MINECRAFT.getWindow().getGuiScaledWidth() / 2;
+        int z = 165;
+        return Math.clamp((builder.hasIcon() ? 38 : 16) + Math.max(AlinLib.MINECRAFT.font.width(this.builder.title), AlinLib.MINECRAFT.font.width(this.builder.message)), Math.min(x, z), Math.max(z, x));
     }
     public int textWidth(){
         int toastSize = width();

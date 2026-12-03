@@ -101,6 +101,7 @@ public class Slider extends AbstractSliderButton implements Description, Resetab
             //#if MC >= 12109
             if (this.isHovered()) {
                 GuiGraphicsExtractor.requestCursor(this.isActive() ? isFocused() ? CursorTypes.RESIZE_EW : CursorTypes.POINTING_HAND : CursorTypes.NOT_ALLOWED);
+                if(builder.isShowDescriptionOnMouse && builder.description != null) GuiGraphicsExtractor.setTooltipForNextFrame(builder.description, mouseX, mouseY);
             }
             //#endif
         }

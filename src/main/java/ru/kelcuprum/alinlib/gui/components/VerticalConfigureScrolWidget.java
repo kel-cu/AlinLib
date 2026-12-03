@@ -5,6 +5,7 @@
 
 package ru.kelcuprum.alinlib.gui.components;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarratedElementType;
@@ -145,7 +146,7 @@ public class VerticalConfigureScrolWidget extends AbstractWidget {
         } else {
             boolean bl = this.withinContentAreaPoint(d, e);
             boolean bl2 = this.scrollbarVisible() && d >= (double)this.getX() && d <= (double)(this.getX() + this.width) && e >= (double)this.getY() && e < (double)(this.getY() + this.height);
-            if (bl2 && i == 0) {
+            if (bl2 && i == InputConstants.MOUSE_BUTTON_LEFT) {
                 this.scrolling = true;
                 return true;
             } else {
@@ -165,7 +166,7 @@ public class VerticalConfigureScrolWidget extends AbstractWidget {
         //#if MC >= 12109
         int i = mouseButtonEvent.button();
         //#endif
-        if (i == 0) {
+        if (i == InputConstants.MOUSE_BUTTON_LEFT) {
             this.scrolling = false;
         }
 

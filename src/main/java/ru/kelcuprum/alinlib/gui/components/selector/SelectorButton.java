@@ -1,10 +1,12 @@
 package ru.kelcuprum.alinlib.gui.components.selector;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 //#if MC >= 12109
 import net.minecraft.client.input.InputWithModifiers;
 //#endif
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 import org.apache.logging.log4j.Level;
 import ru.kelcuprum.alinlib.AlinLib;
@@ -67,7 +69,7 @@ public class SelectorButton extends Button implements Resetable {
         return this;
     }
     public SelectorButton setPosition(int position){
-        this.position = position;
+        this.position = Math.max(0, position);
         return this;
     }
 
@@ -80,7 +82,7 @@ public class SelectorButton extends Button implements Resetable {
             } else {
                 this.setMessage(Component.empty().append(builder.getTitle()).append(": ").append(getValue()));
             }
-            this.renderScrollingString(GuiGraphicsExtractor, AlinLib.MINECRAFT.font, 2, builder.getStyle().getTextColor(active),builder.getStyle().textShadow());
+            TextBox.renderScrollingString(GuiGraphicsExtractor, AlinLib.MINECRAFT.font, getMessage(), getXComponent() + (getHeight() - 8) / 2, this.getY(), getRight()-(getHeight() - 8) / 2, getBottom(), builder.getStyle().getTextColor(active),builder.getStyle().textShadow());
         } else {
             GuiGraphicsExtractor.text(AlinLib.MINECRAFT.font, builder.getTitle(), getXComponent() + (getHeight() - 8) / 2, getY() + (getHeight() - 8) / 2, builder.getStyle().getTextColor(active),builder.getStyle().textShadow());
             // VOLUME
@@ -109,6 +111,24 @@ public class SelectorButton extends Button implements Resetable {
             else builder.config.setString(builder.configType, builder.list[this.position]);
         }
         if(this.builder.getOnPress() != null) this.builder.getOnPress().onPress(this);
+    }
+
+    @Override
+    public boolean keyPressed(KeyEvent keyEvent) {
+        if(keyEvent.key() == InputConstants.KEY_LEFT){
+            this.position--;
+            if(this.position < 0) this.position = this.builder.list.length-1;
+            if(builder.hasConfigurable()){
+                if(builder.defaultString == null) builder.config.setNumber(builder.configType, this.position);
+                else builder.config.setString(builder.configType, builder.list[this.position]);
+            }
+            if(this.builder.getOnPress() != null) this.builder.getOnPress().onPress(this);
+            return true;
+        } else if(keyEvent.key() == InputConstants.KEY_RIGHT) {
+            onPress(null);
+            return true;
+        }
+        return super.keyPressed(keyEvent);
     }
 
     //#if MC >= 12111

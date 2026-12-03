@@ -45,6 +45,10 @@ public class HorizontalRule extends AbstractWidget {
             GuiGraphicsExtractor.fill(getX(), y-builder.height, getX()+width, y, getColor());
             GuiGraphicsExtractor.fill(getX()+getWidth()-width, y-builder.height, getRight(), y, getColor());
         } else GuiGraphicsExtractor.fill(getX(), getY(), getRight(), getBottom(), getColor());
+
+        if(isHovered){
+            if(builder.isShowDescriptionOnMouse && builder.description != null) GuiGraphicsExtractor.setTooltipForNextFrame(builder.description, i, j);
+        }
     }
 
     protected void renderScrollingString(GuiGraphicsExtractor GuiGraphicsExtractor, Font font, int i, int j, boolean shadow) {

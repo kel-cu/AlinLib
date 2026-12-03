@@ -2,6 +2,7 @@ package ru.kelcuprum.alinlib.gui.components;
 //#if MC < 12105
 //$$ import com.mojang.blaze3d.systems.RenderSystem;
 //#endif
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarratedElementType;
@@ -12,6 +13,7 @@ import net.minecraft.client.input.MouseButtonEvent;
 import com.mojang.blaze3d.platform.cursor.CursorTypes;
 //#endif
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.dialog.Input;
 import net.minecraft.util.Mth;
 import ru.kelcuprum.alinlib.AlinLib;
 import ru.kelcuprum.alinlib.gui.GuiUtils;
@@ -135,7 +137,7 @@ public class ConfigureScrolWidget extends AbstractWidget {
         } else {
             boolean bl = this.withinContentAreaPoint(d, e);
             boolean bl2 = this.scrollbarVisible() && d >= (double)(this.getX()) && d <= (double)(this.getX() + this.width) && e >= (double)this.getY() && e < (double)(this.getY() + this.height);
-            if (bl2 && i == 0) {
+            if (bl2 && i == InputConstants.MOUSE_BUTTON_LEFT) {
                 this.scrolling = true;
                 return true;
             } else {
@@ -154,7 +156,7 @@ public class ConfigureScrolWidget extends AbstractWidget {
         //#if MC >= 12109
         int i = mouseButtonEvent.button();
         //#endif
-        if (i == 0) {
+        if (i == InputConstants.MOUSE_BUTTON_LEFT) {
             this.scrolling = false;
         }
 

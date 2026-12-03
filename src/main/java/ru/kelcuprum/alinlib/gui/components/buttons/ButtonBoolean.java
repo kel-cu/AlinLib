@@ -44,7 +44,9 @@ public class ButtonBoolean extends Button implements Resetable {
     @Override
     public void renderText(GuiGraphicsExtractor GuiGraphicsExtractor, int mouseX, int mouseY, float partialTicks) {
         if(GuiUtils.isDoesNotFit(builder.isCheckBox ? builder.getTitle() : getMessage(), getWidthComponent() - (builder.isCheckBox ? (10+builder.getStyle().getCheckBoxSizes(getWidth(), getHeight())[0]) : 0), getHeight())){
-            this.renderScrollingString(GuiGraphicsExtractor, AlinLib.MINECRAFT.font, builder.isCheckBox ? builder.getTitle() : getMessage(), (getHeight() - 8) / 2, builder.getStyle().getTextColor(active), builder.getStyle().textShadow());
+            TextBox.renderScrollingString(GuiGraphicsExtractor, AlinLib.MINECRAFT.font, builder.isCheckBox ? builder.getTitle() : getMessage(), getXComponent()+((getHeight() - 8) / 2), getY(),
+                    getRight()- (builder.isCheckBox ? (10+builder.getStyle().getCheckBoxSizes(getWidth(), getHeight())[0]) : 0) - ((getHeight() - 8)/2)
+                    , getBottom(), builder.getStyle().getTextColor(active), builder.getStyle().textShadow());
         } else {
             GuiGraphicsExtractor.text(AlinLib.MINECRAFT.font, builder.getTitle(), getXComponent() + (getHeight() - 8) / 2, getY() + (getHeight() - 8) / 2, builder.getStyle().getTextColor(active), builder.getStyle().textShadow());
             if(!builder.isCheckBox) GuiGraphicsExtractor.text(AlinLib.MINECRAFT.font, volumeState, getX() + getWidth()-AlinLib.MINECRAFT.font.width(volumeState.getString())-((getHeight() - 8) / 2), getY() + (getHeight() - 8) / 2, builder.getStyle().getTextColor(active), builder.getStyle().textShadow());

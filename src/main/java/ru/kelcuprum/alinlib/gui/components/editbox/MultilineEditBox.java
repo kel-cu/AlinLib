@@ -84,6 +84,7 @@ public class MultilineEditBox extends net.minecraft.client.gui.components.MultiL
             //#if MC >= 12109
             if (this.isHovered()) {
                 guiGraphics.requestCursor(this.isActive() ? isFocused() ? CursorTypes.IBEAM : CursorTypes.POINTING_HAND : CursorTypes.NOT_ALLOWED);
+                if(builder.isShowDescriptionOnMouse && builder.description != null) guiGraphics.setTooltipForNextFrame(builder.description, mouseX, mouseY);
             }
             //#endif
         }

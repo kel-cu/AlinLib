@@ -115,6 +115,9 @@ public class TextBox extends AbstractWidget implements Description {
         if (this.isHovered() && builder.onPress != null) {
             GuiGraphicsExtractor.requestCursor(this.isActive() ? CursorTypes.POINTING_HAND : CursorTypes.NOT_ALLOWED);
         }
+        if(this.isHovered()){
+            if(builder.isShowDescriptionOnMouse && builder.description != null) GuiGraphicsExtractor.setTooltipForNextFrame(builder.description, i, j);
+        }
         //#endif
     }
 

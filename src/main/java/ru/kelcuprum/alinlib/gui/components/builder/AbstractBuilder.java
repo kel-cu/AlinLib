@@ -18,6 +18,7 @@ public abstract class AbstractBuilder {
     public boolean visible = true;
     public Component title;
     public Component description;
+    public boolean isShowDescriptionOnMouse = false;
     public AbstractStyle style;
 
     public AbstractBuilder(){
@@ -40,11 +41,19 @@ public abstract class AbstractBuilder {
     }
     // Description
     public <T extends AbstractBuilder> T setDescription(String description){
+        return setDescription(description, false);
+    }
+    public <T extends AbstractBuilder> T setDescription(String description, boolean isShowDescriptionOnMouse){
         this.description = Component.translatable(description);
+        this.isShowDescriptionOnMouse = isShowDescriptionOnMouse;
         return (T) this;
     }
-    public <T extends AbstractBuilder> T setDescription(Component description){
+    public <T extends AbstractBuilder> T setDescription(Component description) {
+        return setDescription(description, false);
+    }
+    public <T extends AbstractBuilder> T setDescription(Component description, boolean isShowDescriptionOnMouse){
         this.description = description;
+        this.isShowDescriptionOnMouse = isShowDescriptionOnMouse;
         return (T) this;
     }
     public Component getDescription() {

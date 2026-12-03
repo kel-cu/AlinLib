@@ -70,6 +70,7 @@ public class Button extends AbstractButton implements Description {
             //#if MC >= 12109
             if (this.isHovered()) {
                 GuiGraphicsExtractor.requestCursor(this.isActive() ? CursorTypes.POINTING_HAND : CursorTypes.NOT_ALLOWED);
+                if(builder.isShowDescriptionOnMouse && builder.description != null) GuiGraphicsExtractor.setTooltipForNextFrame(builder.description, mouseX, mouseY);
             }
             //#endif
         }
@@ -110,7 +111,7 @@ public class Button extends AbstractButton implements Description {
         if(((ButtonBuilder) builder).sprite == null) {
             if (((ButtonBuilder) builder).rightTitle == null) {
                 if (GuiUtils.isDoesNotFit(getMessage(), getWidthComponent(), getHeight()))
-                    this.renderScrollingString(GuiGraphicsExtractor, AlinLib.MINECRAFT.font, 2, builder.getStyle().getTextColor(active), builder.getStyle().textShadow());
+                    TextBox.renderScrollingString(GuiGraphicsExtractor, AlinLib.MINECRAFT.font, getMessage(), getXComponent() + (getHeight() - 8) / 2, getY(), getRight()- (getHeight() - 8) / 2, getBottom(), builder.getStyle().getTextColor(active), builder.getStyle().textShadow());
                 else if (((ButtonBuilder) builder).getCentered())
                     GuiUtils.drawCenteredString(GuiGraphicsExtractor, AlinLib.MINECRAFT.font, builder.getTitle(), getXComponent() + getWidthComponent() / 2, getY() + (getHeight() - 8) / 2, builder.getStyle().getTextColor(active), builder.getStyle().textShadow());
                 else
