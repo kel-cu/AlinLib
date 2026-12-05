@@ -133,8 +133,6 @@ public class AbstractConfigScreen extends Screen {
                 return true;
             }
         }
-        if(keyCode == InputConstants.KEY_D && (modifiers & InputConstants.MOD_SHIFT) != 0 && !(getFocused() instanceof EditBox))
-            AlinLib.MINECRAFT.gui.setScreen(new ThanksScreen(this));
         return super.keyPressed(
                 //#if MC >= 12109
                 keyEvent

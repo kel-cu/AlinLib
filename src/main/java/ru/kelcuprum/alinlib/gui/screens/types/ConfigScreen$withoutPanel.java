@@ -11,6 +11,7 @@ import net.minecraft.network.chat.*;
 import net.minecraft.util.FormattedCharSequence;
 import ru.kelcuprum.alinlib.AlinLib;
 import ru.kelcuprum.alinlib.gui.Colors;
+import ru.kelcuprum.alinlib.gui.GuiUtils;
 import ru.kelcuprum.alinlib.gui.components.*;
 import ru.kelcuprum.alinlib.gui.components.builder.button.ButtonBuilder;
 import ru.kelcuprum.alinlib.gui.components.builder.text.TextBuilder;
@@ -85,7 +86,7 @@ public class ConfigScreen$withoutPanel extends AbstractConfigScreen {
             widget.setX(x);
             oy += (widget.getHeight() + 5);
         }
-        this.scroller = addRenderableWidget(new ConfigureScrolWidget(x + size + 1, 30, 4, this.height - 35, Component.empty(), scroller -> {
+        this.scroller = addRenderableWidget(new ConfigureScrolWidget(x + size - (builder.getStyle().getDefaultWidthScroller()-4), 30, builder.getStyle().getDefaultWidthScroller(), this.height - 35, Component.empty(), scroller -> {
             scroller.innerHeight = 0;
             CategoryBox lastCategory = null;
             Component lastDescription = null;
@@ -112,6 +113,12 @@ public class ConfigScreen$withoutPanel extends AbstractConfigScreen {
             }
             scroller.innerHeight -= 13;
             description = lastDescription != null ? lastDescription : Component.empty();
+
+            if(scroller.scrollbarVisible()){
+                for(AbstractWidget widget : scroller.widgets) widget.setWidth(size - scroller.getWidth() - 5);
+            } else {
+                for(AbstractWidget widget : scroller.widgets) widget.setWidth(size);
+            }
         }));
         addRenderableWidgets$scroller(builder.widgets);
     }

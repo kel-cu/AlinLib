@@ -54,7 +54,7 @@ public class ConfigScreen extends AbstractConfigScreen {
         // 85 before reset button
         int heigthScroller = 35;
         for (AbstractWidget widget : builder.panelWidgets) heigthScroller+=(widget.getHeight()+5);
-        this.scroller_panel = addRenderableWidget(new ConfigureScrolWidget(builder.panelSize-9, 31, 3, this.height - 62, Component.empty(), scroller -> {
+        this.scroller_panel = addRenderableWidget(new ConfigureScrolWidget(builder.panelSize-11-builder.getStyle().getDefaultWidthScroller(), 36, builder.getStyle().getDefaultWidthScroller(), this.height - 72, Component.empty(), scroller -> {
             scroller.innerHeight = 5;
             for (AbstractWidget widget : builder.panelWidgets) {
                 if (widget.visible) {
@@ -63,6 +63,11 @@ public class ConfigScreen extends AbstractConfigScreen {
                 } else widget.setY(-widget.getHeight());
             }
             scroller.innerHeight-=8;
+            if(scroller.scrollbarVisible()){
+                for(AbstractWidget widget : scroller.widgets) widget.setWidth(this.builder.panelSize - scroller.getWidth()-25);
+            } else {
+                for(AbstractWidget widget : scroller.widgets) widget.setWidth(this.builder.panelSize-20);
+            }
         }));
         yo = Math.min(heigthScroller, height-30);
         back = addRenderableWidget(new ButtonBuilder(CommonComponents.GUI_BACK).setOnPress((OnPress) -> {
@@ -105,7 +110,7 @@ public class ConfigScreen extends AbstractConfigScreen {
             widget.setY(heigthScroller);
             if(widget.visible) heigthScroller+=(widget.getHeight()+5);
         }
-        this.scroller = addRenderableWidget(new ConfigureScrolWidget(getX()+getContentWidth()+1, y, 3, this.height-10-y, Component.empty(), scroller -> {
+        this.scroller = addRenderableWidget(new ConfigureScrolWidget(getX()+getContentWidth()-(builder.getStyle().getDefaultWidthScroller()-4)-5, y, builder.getStyle().getDefaultWidthScroller(), this.height-10-y, Component.empty(), scroller -> {
             scroller.innerHeight = 0;
             int heigthScroller1 = yc;
             boolean descriptionEnable = false;
@@ -142,6 +147,11 @@ public class ConfigScreen extends AbstractConfigScreen {
                     widget.visible = !lastCheck;
                 }
                 this.descriptionBox.visible = lastCheck;
+            }
+            if(scroller.scrollbarVisible()){
+                for(AbstractWidget widget : scroller.widgets) widget.setWidth(getContentWidth() - scroller.getWidth()-5);
+            } else {
+                for(AbstractWidget widget : scroller.widgets) widget.setWidth(getContentWidth());
             }
         }));
         yc = Math.min(height-5, heigthScroller);
@@ -269,18 +279,19 @@ public class ConfigScreen extends AbstractConfigScreen {
         //#endif
         builder.getStyle().renderTitleBackground(guiGraphics, 5, 5, this.builder.panelSize-5, 25);
 
-        if(builder.itemIcon != null) guiGraphics.fakeItem(builder.itemIcon.getDefaultInstance(), 5, 5, 20);
+        if(builder.itemIcon != null) guiGraphics.fakeItem(builder.itemIcon.getDefaultInstance(), 7, 7, 16);
         else if(builder.textureIcon != null) guiGraphics.blit(
                 //#if MC >= 12106
                 RenderPipelines.GUI_TEXTURED,
                 //#elseif MC >= 12102
                 //$$ RenderType::guiTextured,
                 //#endif
-                builder.textureIcon, 5, 5, 0f, 0f, 20, 20, 20, 20);
+                builder.textureIcon, 7, 7, 0f, 0f, 16, 16, 16, 16);
         builder.getStyle().renderBackground(guiGraphics, 5, 30, this.builder.panelSize-5, yo);
 
         int y = builder.categoryTitle != null && !builder.categoryTitle.getString().isBlank() ? 40 : 10;
-        for (AbstractWidget widget : builder.widgets) if(widget.visible) y=(widget.getBottom()+6);
+        if(scroller != null && scroller.scrollbarVisible()) y = height-5;
+        else for (AbstractWidget widget : builder.widgets) if(widget.visible) y=(widget.getBottom()+6);
         builder.getStyle().renderBackground(guiGraphics, getX()-5, 5, getX()+getContentWidth()+5, Math.min(height-5, y));
         // - Title
         if(builder.categoryTitle != null && !builder.categoryTitle.getString().isBlank()) builder.getStyle().renderTitleBackground(guiGraphics, getX(), 10, getX()+getContentWidth(), 30);

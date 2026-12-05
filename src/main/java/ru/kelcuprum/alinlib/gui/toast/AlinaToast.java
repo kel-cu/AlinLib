@@ -46,11 +46,7 @@ public class AlinaToast implements Toast {
     }
 
     @Override
-    //#if MC >= 12102
     public void extractRenderState(GuiGraphicsExtractor guiGraphics, Font font, long l) {
-        //#elseif MC < 12102
-        //$$ public @NotNull Visibility render(GuiGraphics guiGraphics, ToastComponent toastComponent, long l) {
-        //#endif
         builder.getStyle().renderToastBackground(builder, guiGraphics, 0,0, width(), height(), Math.min(1.0, l/(double)builder.displayTime));
 
         List<FormattedCharSequence> texts = new ObjectArrayList<>();
@@ -62,23 +58,11 @@ public class AlinaToast implements Toast {
             y+=11;
         }
         if (builder.hasIcon()) {
-            if (builder.icon != null) guiGraphics.blit(
-                    //#if MC >= 12106
-                    RenderPipelines.GUI_TEXTURED,
-                    //#elseif MC >= 12102
-                    //$$ RenderType::guiTextured,
-                    //#endif
-                    builder.icon, 8, 8, 0.0F, 0.0F, 16, 16, 16, 16);
+            if (builder.icon != null) guiGraphics.blit(RenderPipelines.GUI_TEXTURED, builder.icon, 8, 8, 0.0F, 0.0F, 16, 16, 16, 16);
             else if (builder.itemIcon != null) guiGraphics.fakeItem(builder.itemIcon, 8, 8);
         }
-        //#if MC < 12102
-        //$$ Visibility visibility = (double) l >= builder.displayTime * toastComponent.getNotificationDisplayTimeMultiplier() ? Visibility.HIDE : Visibility.SHOW;
-        //$$ if (builder.visibilityVisitor != null) visibility = builder.visibilityVisitor.apply(visibility);
-        //$$ return visibility;
-        //#endif
     }
 
-    //#if MC >= 12102
     Visibility visibility = Visibility.SHOW;
         @Override
     public void update(ToastManager toastManager, long l) {
@@ -90,5 +74,4 @@ public class AlinaToast implements Toast {
     public @NotNull Visibility getWantedVisibility() {
         return visibility;
     }
-    //#endif
 }

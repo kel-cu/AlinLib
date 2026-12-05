@@ -113,7 +113,7 @@ public class Config {
         else return getJsonElement(key, jsonArrayDefaults.get(key));
     }
     // -=-=-=-=-=-=-=-=-=-=-=-
-
+    private final HashMap<String, JsonElement> currentValues = new HashMap<>();
     /**
      * Сохранение конфигурации
      */
@@ -177,14 +177,21 @@ public class Config {
 
         return this._jsonConfiguration.get(type).isJsonNull();
     }
+    public boolean isJsonNull(JsonElement element) {
+        if (element == null) return true;
+        return element.isJsonNull();
+    }
 
     /**
      * Получение Boolean значения
      */
     public boolean getBoolean(String type, boolean defaultValue) {
+        if(currentValues.containsKey(type) && currentValues.get(type).getAsJsonPrimitive().isBoolean()) return currentValues.get(type).getAsBoolean();
         if (this._jsonConfiguration == null) this._jsonConfiguration = new JsonObject();
         if (!isJsonNull(type) && !(this._jsonConfiguration.get(type).getAsJsonPrimitive().isBoolean()))
             setBoolean(type, defaultValue);
+        JsonElement el = this._jsonConfiguration.get(type);
+        if(!isJsonNull(el)) currentValues.put(type, el);
         return isJsonNull(type) ? defaultValue : this._jsonConfiguration.get(type).getAsBoolean();
     }
 
@@ -193,6 +200,7 @@ public class Config {
      */
     public Config setBoolean(String type, boolean newValue) {
         this._jsonConfiguration.addProperty(type, newValue);
+        currentValues.put(type, _jsonConfiguration.get(type));
         save();
         return this;
     }
@@ -202,9 +210,12 @@ public class Config {
      */
 
     public String getString(String type, String defaultValue) {
+        if(currentValues.containsKey(type) && currentValues.get(type).getAsJsonPrimitive().isString()) return currentValues.get(type).getAsString();
         if (this._jsonConfiguration == null) this._jsonConfiguration = new JsonObject();
         if (!isJsonNull(type) && !(this._jsonConfiguration.get(type).getAsJsonPrimitive().isString()))
             setString(type, defaultValue);
+        JsonElement el = this._jsonConfiguration.get(type);
+        if(!isJsonNull(el)) currentValues.put(type, el);
         return isJsonNull(type) ? defaultValue : this._jsonConfiguration.get(type).getAsString();
     }
 
@@ -213,6 +224,7 @@ public class Config {
      */
     public Config setString(String type, String newValue) {
         this._jsonConfiguration.addProperty(type, newValue);
+        currentValues.put(type, _jsonConfiguration.get(type));
         save();
         return this;
     }
@@ -222,9 +234,12 @@ public class Config {
      */
 
     public Number getNumber(String type, Number defaultValue) {
+        if(currentValues.containsKey(type) && currentValues.get(type).getAsJsonPrimitive().isNumber()) return currentValues.get(type).getAsNumber();
         if (this._jsonConfiguration == null) this._jsonConfiguration = new JsonObject();
         if (!isJsonNull(type) && !(this._jsonConfiguration.get(type).getAsJsonPrimitive().isNumber()))
             setNumber(type, defaultValue);
+        JsonElement el = this._jsonConfiguration.get(type);
+        if(!isJsonNull(el)) currentValues.put(type, el);
         return isJsonNull(type) ? defaultValue : this._jsonConfiguration.get(type).getAsNumber();
     }
 
@@ -233,6 +248,7 @@ public class Config {
      */
     public Config setNumber(String type, Number newValue) {
         this._jsonConfiguration.addProperty(type, newValue);
+        currentValues.put(type, _jsonConfiguration.get(type));
         save();
         return this;
     }
@@ -242,10 +258,27 @@ public class Config {
      */
 
     public JsonObject getJsonObject(String type, JsonObject defaultValue) {
+        if(currentValues.containsKey(type) && currentValues.get(type).isJsonObject()) return currentValues.get(type).getAsJsonObject();
         if (this._jsonConfiguration == null) this._jsonConfiguration = new JsonObject();
         if (!isJsonNull(type) && !(this._jsonConfiguration.get(type).isJsonObject()))
             setJsonObject(type, defaultValue);
+        JsonElement el = this._jsonConfiguration.get(type);
+        if(!isJsonNull(el)) currentValues.put(type, el);
         return isJsonNull(type) ? defaultValue : this._jsonConfiguration.get(type).getAsJsonObject();
+    }
+
+
+    /**
+     * Задать значения Config
+     */
+    public Config getConfig(String type, Config defaultValue){
+        return new Config(getJsonObject(type, defaultValue == null ? new JsonObject() : defaultValue.toJSON()));
+    }
+    public Config setConfig(String type, Config newValue){
+        setJsonObject(type, newValue.toJSON());
+        currentValues.put(type, _jsonConfiguration.get(type));
+        save();
+        return this;
     }
 
     /**
@@ -253,6 +286,7 @@ public class Config {
      */
     public Config setJsonElement(String type, JsonElement newValue) {
         this._jsonConfiguration.add(type, newValue);
+        currentValues.put(type, _jsonConfiguration.get(type));
         save();
         return this;
     }
@@ -262,9 +296,12 @@ public class Config {
      */
 
     public JsonElement getJsonElement(String type, JsonElement defaultValue) {
+        if(currentValues.containsKey(type)) return currentValues.get(type);
         if (this._jsonConfiguration == null) this._jsonConfiguration = new JsonObject();
         if (!isJsonNull(type) && !(this._jsonConfiguration.get(type).isJsonPrimitive()))
             setJsonElement(type, defaultValue);
+        JsonElement el = this._jsonConfiguration.get(type);
+        if(!isJsonNull(el)) currentValues.put(type, el);
         return isJsonNull(type) ? defaultValue : this._jsonConfiguration.get(type).getAsJsonObject();
     }
 
@@ -273,6 +310,7 @@ public class Config {
      */
     public Config setJsonObject(String type, JsonObject newValue) {
         this._jsonConfiguration.add(type, newValue);
+        currentValues.put(type, _jsonConfiguration.get(type));
         save();
         return this;
     }
@@ -282,9 +320,12 @@ public class Config {
      */
 
     public JsonArray getJsonArray(String type, JsonArray defaultValue) {
+        if(currentValues.containsKey(type) && currentValues.get(type).isJsonArray()) return currentValues.get(type).getAsJsonArray();
         if (this._jsonConfiguration == null) this._jsonConfiguration = new JsonObject();
         if (!isJsonNull(type) && !(this._jsonConfiguration.get(type).isJsonArray()))
             setJsonArray(type, defaultValue);
+        JsonElement el = this._jsonConfiguration.get(type);
+        if(!isJsonNull(el)) currentValues.put(type, el);
         return isJsonNull(type) ? defaultValue : this._jsonConfiguration.get(type).getAsJsonArray();
     }
 
@@ -293,6 +334,14 @@ public class Config {
      */
     public Config setJsonArray(String type, JsonArray newValue) {
         this._jsonConfiguration.add(type, newValue);
+        currentValues.put(type, _jsonConfiguration.get(type));
+        save();
+        return this;
+    }
+
+    public Config resetValue(String type){
+        if(!isJsonNull(type)) this._jsonConfiguration.remove(type);
+        currentValues.remove(type);
         save();
         return this;
     }

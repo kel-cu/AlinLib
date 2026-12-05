@@ -29,13 +29,7 @@ public class ToastBuilder {
     protected Component title = Component.empty();
     protected Component message = Component.empty();
     protected ItemStack itemIcon;
-    protected 
-            //#if MC < 12111
-            //$$ResourceLocation
-            //#else
-            Identifier
-            //#endif
-             icon;
+    protected Identifier icon;
     public Type type = Type.INFO;
     protected AbstractStyle style = null;
     protected boolean isWhiteIcon = false;

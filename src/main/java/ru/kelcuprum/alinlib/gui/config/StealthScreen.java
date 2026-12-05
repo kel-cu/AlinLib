@@ -3,6 +3,7 @@ package ru.kelcuprum.alinlib.gui.config;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import ru.kelcuprum.alinlib.AlinLib;
+import ru.kelcuprum.alinlib.gui.GuiUtils;
 import ru.kelcuprum.alinlib.gui.components.builder.button.ButtonBooleanBuilder;
 import ru.kelcuprum.alinlib.gui.components.builder.button.ButtonBuilder;
 import ru.kelcuprum.alinlib.gui.components.builder.selector.SelectorBuilder;
@@ -26,7 +27,7 @@ public class StealthScreen {
                             Component.translatable("alinlib.title.not_release.description"), "https://github.com/kel-cu/alinlib/issues"))
             ).setIcon(SEARCH).setCentered(false));
         }
-        builder.setIcon(WIKI);
+        builder.setIcon(GuiUtils.getResourceLocation("alinlib", "icon.png"));
         builder.setCategoryTitle(Component.translatable("alinlib.config.stealth"))
                 .addWidget(new ButtonBooleanBuilder(Component.translatable("alinlib.config.streamer.stealth"), false).setConfig(AlinLib.bariumConfig, "STREAMER.STEALTH"))
                 .addWidget(new CategoryBox(Component.translatable("alinlib.config.stealth.coordinates"))

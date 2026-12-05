@@ -50,8 +50,6 @@ public class AlinLib implements net.fabricmc.api.ClientModInitializer {
         GuiUtils.registerStyle(new ModernStyle());
         GuiUtils.registerStyle(new WinStyle());
         GuiUtils.registerStyle(new WMStyle());
-//        if(FabricLoader.getInstance().isModLoaded("reglass"))
-//            GuiUtils.registerStyle(new ReGlassStyle());
         World.registerDefaultWorlds();
         StealthManager.registerDefault();
         KeyMapping toggleStealth = KeyMappingHelper.register(CommonUtils.getKeyMapping(

@@ -47,7 +47,7 @@ public class DesignScreen {
                             Component.translatable("alinlib.title.not_release.description"), "https://github.com/kel-cu/alinlib/issues"))
             ).setIcon(SEARCH).setCentered(false));
         }
-        builder.setIcon(WIKI);
+        builder.setIcon(GuiUtils.getResourceLocation("alinlib", "icon.png"));
         builder.setCategoryTitle(Component.translatable("alinlib.config.design"))
                 .addWidget(new SelectorBuilder(Component.translatable("alinlib.config.default_design_type"), selectorButton -> AlinLib.bariumConfig.setString("DEFAULT_DESIGN_TYPE", GuiUtils.getStyleByName(selectorButton.getList()[selectorButton.getPosition()]).id))
                         .setList(GuiUtils.getStylesName())

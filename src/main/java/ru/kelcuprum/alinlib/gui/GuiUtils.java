@@ -4,6 +4,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
 import ru.kelcuprum.alinlib.AlinLib;
 import ru.kelcuprum.alinlib.gui.styles.AbstractStyle;
@@ -29,36 +30,17 @@ public class GuiUtils {
 
     public static final int DEFAULT_HEIGHT = 20;
 
-    public static net.minecraft.resources.
-            //#if MC < 12111
-            //$$ResourceLocation
-            //#else
-            Identifier
-            //#endif
-            getResourceLocation(String path) {
-        return net.minecraft.resources.
-                //#if MC < 12111
-                //$$ResourceLocation
-                //#else
-                        Identifier
-                //#endif
-                .withDefaultNamespace(path);
+    public static HashMap<String, Identifier> identifiers = new HashMap<>();
+    public static Identifier getResourceLocation(String path) {
+        return getResourceLocation(Identifier.DEFAULT_NAMESPACE, path);
     }
 
-    public static net.minecraft.resources.
-            //#if MC < 12111
-            //$$ResourceLocation
-            //#else
-            Identifier
-        //#endif
-    getResourceLocation(String id, String path) {
-        return net.minecraft.resources.
-                //#if MC < 12111
-                //$$ResourceLocation
-                //#else
-                        Identifier
-                //#endif
-                .fromNamespaceAndPath(id, path);
+    public static Identifier getResourceLocation(String id, String path) {
+        String n = String.format("%s:%s", id, path);
+        if(identifiers.containsKey(n)) return identifiers.get(n);
+        Identifier i = Identifier.fromNamespaceAndPath(id, path);
+        identifiers.put(n, i);
+        return i;
     }
 
     // Styles

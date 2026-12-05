@@ -202,6 +202,23 @@ public class WinStyle extends AbstractStyle{
     }
 
     @Override
+    public int getDefaultWidthScroller() {
+        return 10;
+    }
+
+    @Override
+    public void renderScrollerBackground(GuiGraphicsExtractor guiGraphics, int x1, int y1, int x2, int y2) {
+        guiGraphics.fill(x1, y1, x2, y2, 0xF5000000);
+        guiGraphics.fill(x1+1, y1+1, x2, y2, 0x20000000);
+        guiGraphics.fill(x1+1, y1+1, x2-1, y2-1, 0xFFFFFFFF);
+    }
+
+    @Override
+    public void renderScrollerDecorate(GuiGraphicsExtractor guiGraphics, int x1, int y1, int x2, int y2) {
+        renderBackground$widget(guiGraphics, x1, y1, x2-x1, y2-y1, true, false);
+    }
+
+    @Override
     public int getToastTextColor() {
         return 0xFF000000;
     }

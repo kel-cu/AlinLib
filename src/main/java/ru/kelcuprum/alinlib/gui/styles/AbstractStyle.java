@@ -4,6 +4,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import ru.kelcuprum.alinlib.AlinLib;
 import ru.kelcuprum.alinlib.gui.Colors;
+import ru.kelcuprum.alinlib.gui.GuiUtils;
 import ru.kelcuprum.alinlib.gui.components.builder.text.TextBuilder;
 import ru.kelcuprum.alinlib.gui.components.text.TextBox;
 import ru.kelcuprum.alinlib.gui.toast.ToastBuilder;
@@ -36,6 +37,15 @@ public abstract class AbstractStyle {
 
     public void renderToastBackground(ToastBuilder toastBuilder, GuiGraphicsExtractor guiGraphics, int x, int y, int width, int height, double timeline){
         guiGraphics.fill(x, y, width, height, BLACK_ALPHA);
+    }
+    public int getDefaultWidthScroller(){
+        return 3;
+    }
+    public void renderScrollerBackground(GuiGraphicsExtractor guiGraphics, int x1, int y1, int x2, int y2){
+        guiGraphics.fill(x1, y1, x2, y2, BLACK_ALPHA);
+    }
+    public void renderScrollerDecorate(GuiGraphicsExtractor guiGraphics, int x1, int y1, int x2, int y2){
+        guiGraphics.fill(x1, y1, x2, y2, GuiUtils.getSelected().getScrollerColor());
     }
 
     public void renderBlockquoteBackground(TextBuilder builder, GuiGraphicsExtractor guiGraphics, int x, int y, int width, int height, int[] colors){

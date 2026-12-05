@@ -19,10 +19,18 @@ public class WebAPI {
 
     public static String getString(HttpRequest request) throws IOException, InterruptedException {
         if (httpClient == null)  httpClient = HttpClient.newBuilder()
-                    .version(HttpClient.Version.HTTP_2)
-                    .connectTimeout(Duration.ofSeconds(10))
-                    .build();
+                .version(HttpClient.Version.HTTP_2)
+                .connectTimeout(Duration.ofSeconds(10))
+                .build();
         HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+        return response.body();
+    }
+    public static byte[] getBytes(HttpRequest request) throws IOException, InterruptedException {
+        if (httpClient == null)  httpClient = HttpClient.newBuilder()
+                .version(HttpClient.Version.HTTP_2)
+                .connectTimeout(Duration.ofSeconds(10))
+                .build();
+        HttpResponse<byte[]> response = httpClient.send(request, HttpResponse.BodyHandlers.ofByteArray());
         return response.body();
     }
     public static String getString(HttpRequest.Builder url) throws IOException, InterruptedException {

@@ -85,6 +85,11 @@ public class WMStyle extends AbstractStyle{
     }
 
     @Override
+    public int getDefaultWidthScroller() {
+        return 10;
+    }
+
+    @Override
     public int getCheckBoxColor(boolean isActive) {
         return isActive ? Colors.getWMButton() : Colors.getWMButton()-0x9F000000;
     }

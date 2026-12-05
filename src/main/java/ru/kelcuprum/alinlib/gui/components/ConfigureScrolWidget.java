@@ -51,8 +51,8 @@ public class ConfigureScrolWidget extends AbstractWidget {
         this.onScroll.accept(this);
     }
 
-    protected void renderBackground(GuiGraphicsExtractor GuiGraphicsExtractor) {
-        if (this.scrollbarVisible()) GuiGraphicsExtractor.fill(getX(), getY(), getX()+this.width, getY()+getHeight(), 0x75000000);
+    protected void renderBackground(GuiGraphicsExtractor guiGraphics) {
+        if (this.scrollbarVisible()) GuiUtils.getSelected().renderScrollerBackground(guiGraphics, getX(), getY(), getRight(), getBottom());
     }
 
     private int getContentHeight() {
@@ -62,17 +62,11 @@ public class ConfigureScrolWidget extends AbstractWidget {
     private int getScrollBarHeight() {
         return Mth.clamp((int)((float)(this.height * this.height) / (float)this.getContentHeight()), 16, this.height);
     }
-    protected void renderDecorations(GuiGraphicsExtractor GuiGraphicsExtractor) {
+    protected void renderDecorations(GuiGraphicsExtractor guiGraphics) {
         if (this.scrollbarVisible()) {
             int i = this.getScrollBarHeight();
             int k = Math.max(this.getY(), (int)this.scrollAmount() * (this.height - i) / this.getMaxScrollAmount()+ this.getY());
-            //#if MC < 12105
-            //$$ RenderSystem.enableBlend();
-            //#endif
-            GuiGraphicsExtractor.fill(getX(), k, getX()+getWidth(), k+i, GuiUtils.getSelected().getScrollerColor());
-            //#if MC < 12105
-            //$$ RenderSystem.disableBlend();
-            //#endif
+            GuiUtils.getSelected().renderScrollerDecorate(guiGraphics, getX(), k, getX()+getWidth(), k+i);
         }
     }
 
@@ -260,7 +254,7 @@ public class ConfigureScrolWidget extends AbstractWidget {
         }
     }
     // MC
-    protected boolean scrollbarVisible() {
+    public boolean scrollbarVisible() {
         return this.getInnerHeight() > this.getHeight();
     }
 

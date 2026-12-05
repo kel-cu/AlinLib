@@ -6,6 +6,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import ru.kelcuprum.alinlib.AlinLib;
 import ru.kelcuprum.alinlib.gui.Colors;
+import ru.kelcuprum.alinlib.gui.GuiUtils;
 import ru.kelcuprum.alinlib.gui.components.ImageWidget;
 import ru.kelcuprum.alinlib.gui.components.builder.button.ButtonBuilder;
 import ru.kelcuprum.alinlib.gui.components.builder.editbox.EditBoxBuilder;
@@ -44,7 +45,7 @@ public class DemoScreen {
                             Component.translatable("alinlib.title.not_release.description"), "https://github.com/kel-cu/alinlib/issues"))
             ).setIcon(SEARCH).setCentered(false));
         }
-        builder.setIcon(WIKI);
+        builder.setIcon(GuiUtils.getResourceLocation("alinlib", "icon.png"));
         builder.setCategoryTitle(Component.translatable("alinlib.config.design.demo"));
         builder.addWidget(new CategoryBox(Component.translatable("alinlib.design.demo.buttons"))
                 .addValue(new ButtonBuilder(Component.translatable("alinlib.design.demo.button")))
